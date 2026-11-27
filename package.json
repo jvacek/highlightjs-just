@@ -1,7 +1,7 @@
 {
   "name": "highlightjs-just",
   "version": "0.1.0",
-  "description": "Just (justfile) language grammar for highlight.js",
+  "description": "Syntax highlighting for just and justfiles in highlight.js: recipes, {{ }} interpolation, settings, attributes and built-ins",
   "type": "module",
   "main": "dist/just.cjs",
   "module": "dist/just.es.js",
@@ -32,9 +32,18 @@
   "keywords": [
     "highlight.js",
     "highlightjs",
+    "hljs",
+    "highlightjs-language",
+    "syntax-highlighting",
     "syntax",
+    "grammar",
+    "language",
     "just",
-    "justfile"
+    "justfile",
+    "casey-just",
+    "command-runner",
+    "task-runner",
+    "makefile-alternative"
   ],
   "author": "Jonas Vacek",
   "license": "MIT",
