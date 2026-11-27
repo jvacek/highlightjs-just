@@ -45,6 +45,7 @@ hljs.registerLanguage('just', just);
 - `#!` is a shebang only on the first line of a recipe body, as in `just`. Elsewhere it is a comment.
 - Auto-detection looks for markers specific to `just` (`set shell`, `:=`, `{{ }}`, attributes) and leaves Makefiles
   and shell scripts alone. Very short justfiles may not be detected, so tag code blocks with `just` where you can.
+- The grammar uses regex lookbehind, so it needs Safari 16.4 or later. Other current browsers and Node 22+ are fine.
 
 ## Contributing
 
