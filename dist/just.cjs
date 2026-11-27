@@ -451,7 +451,11 @@ function just(hljs) {
   // this keeps assignments, function definitions and look-alikes from other
   // languages (`key: value`, `call(arg: x)`) out.
   const STRING_RE = /"(?:[^"\\\n]|\\.)*"|'[^'\n]*'|`[^`\n]*`/;
-  const VALUE_RE = regex.either(STRING_RE, /\([^\n]*?\)/, regex.concat(NAME, /(?:\([^\n]*?\))?/));
+  // Parentheses nest one level deep. Each alternative starts with a different
+  // character, so the match can't backtrack exponentially.
+  const PAREN_TEXT = regex.either(STRING_RE, /[^()"'`\n]/);
+  const PARENS_RE = regex.concat('\\((?:', PAREN_TEXT, '|\\((?:', PAREN_TEXT, ')*\\))*\\)');
+  const VALUE_RE = regex.either(STRING_RE, PARENS_RE, regex.concat(NAME, '(?:', PARENS_RE, ')?'));
   const PARAM_RE = regex.concat(/[ \t]+[*+]?\$?/, NAME, '(?:[ \\t]*=[ \\t]*', VALUE_RE, ')?');
   const HEADER_REST = regex.concat('(?:', PARAM_RE, ')*', /[ \t]*:(?![=:])/);
   // A line that reads like a command rather than YAML-style `key: value`,
