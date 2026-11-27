@@ -18,6 +18,23 @@ describe('relevance', () => {
     assert.match(result.value, /<span class="hljs-built_in">RED<\/span>/);
     assert.equal(result.relevance, 0);
   });
+
+  // Body lines count as evidence only when they could be a justfile's shell
+  // lines: indented with spaces (Makefiles need tabs), not `name = value`
+  // (invalid shell) and not a block opener ending in `:` (Python and friends).
+  for (const [name, source] of [
+    ['tab-indented bodies', 'build:\n\tgo build ./...\n\tgo vet ./...\n'],
+    ['spaced assignments', "class Config:\n    name = 'app'\n    self.port = 8080\n"],
+    ['block openers', 'class Foo:\n    def run(self):\n    if x:\n'],
+  ]) {
+    it(`gives ${name} no relevance`, () => {
+      assert.equal(highlight(source).relevance, 0);
+    });
+  }
+
+  it('still scores space-indented shell lines', () => {
+    assert.ok(highlight('build:\n    cargo build\n    cargo test\n').relevance > 0);
+  });
 });
 
 describe('recipe header lookahead', () => {

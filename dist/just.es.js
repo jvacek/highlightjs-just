@@ -468,9 +468,10 @@ function just(hljs) {
   );
   const PARAM_RE = regex.concat(/[ \t]+[*+]?\$?/, NAME, '(?:[ \\t]*=[ \\t]*', VALUE_RE, ')?');
   const HEADER_REST = regex.concat('(?:', PARAM_RE, ')*', /[ \t]*:(?![=:])/);
-  // A line that reads like a command rather than YAML-style `key: value`,
-  // `- item` or `> text`.
-  const BODY_TEXT = /(?![-?>] |[\w-]+(?: [\w-]+)*:(?:\s|$))\S/;
+  // A line that reads like a shell command rather than YAML-style
+  // `key: value`, `- item` or `> text`, a spaced `name = value` (invalid in
+  // shell) or a block opener ending in `:` (Python and friends).
+  const BODY_TEXT = /(?![-?>] |[\w-]+(?: [\w-]+)*:(?:\s|$)|[\w.]+ += |[^\n]*:[ \t]*$)\S/;
 
   // A recipe line starts with a sigil: `@` quiet, `-` ignore errors, `?` guard.
   const LINE_PREFIX = {
@@ -495,8 +496,9 @@ function just(hljs) {
     relevance: 0,
     contains: [
       // Recipe lines are mostly plain text, which other languages score on
-      // by accident. Each indented line after a header counts a little.
-      { match: regex.concat(/^[ \t]+/, regex.lookahead(BODY_TEXT)), relevance: 1 },
+      // by accident. Each space-indented line after a header counts a little.
+      // Makefiles must indent with tabs, so tab-indented lines don't.
+      { match: regex.concat(/^ +/, regex.lookahead(BODY_TEXT)), relevance: 1 },
       BODY_COMMENT,
       LINE_PREFIX,
       ESCAPED_BRACES,
