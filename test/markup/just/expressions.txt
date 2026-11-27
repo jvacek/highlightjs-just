@@ -1,0 +1,17 @@
+a := if "2" == "2" { "Good!" } else { "1984" }
+b := if os() != "windows" { "unix" } else if arch() =~ 'x86' { "x86" } else { "other" }
+c := if env("CI", "") !~ '^$' {
+  "ci"
+} else {
+  "local"
+}
+d := '' && 'goodbye' || "fallback"
+e := ["a", "b"] ++ split("c d")
+f := !path_exists(justfile_dir() / "Cargo.toml")
+g := assert(num_cpus() != "0", "no cpus")
+h := style("error") + "failed" + NORMAL
+i := BOLD + RED + "loud" + PATH_SEP + HEX
+j := home_directory() + home_dir() + invocation_dir_native()
+k := my_function("x") + os
+l := replace_regex(trim(read("VERSION")), '\s+', "") # trailing comment
+m := require("cargo") + which("rg") + kebabcase("Foo Bar")

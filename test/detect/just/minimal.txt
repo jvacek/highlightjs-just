@@ -1,0 +1,11 @@
+# Run the tests
+test:
+  cargo test
+
+# Lint the code
+lint:
+  cargo clippy -- -D warnings
+  cargo fmt --check
+
+build profile="debug": lint
+  cargo build --profile {{ profile }}

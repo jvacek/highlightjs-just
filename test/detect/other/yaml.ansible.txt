@@ -1,0 +1,24 @@
+---
+- name: Deploy the application
+  hosts: "{{ target_hosts }}"
+  become: true
+  vars:
+    app_dir: /opt/app
+  tasks:
+    - name: Create the app directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: "{{ app_user }}"
+
+    - name: Render the config
+      ansible.builtin.template:
+        src: config.j2
+        dest: "{{ app_dir }}/config.yml"
+      notify: restart app
+
+  handlers:
+    - name: restart app
+      ansible.builtin.service:
+        name: "{{ app_name }}"
+        state: restarted

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+name="${1:-world}"
+build_dir="$(mktemp -d)"
+trap 'rm -rf "$build_dir"' EXIT
+
+if [[ -f "$HOME/.config/app.conf" ]]; then
+  source "$HOME/.config/app.conf"
+fi
+
+for file in src/*.sh; do
+  echo "checking $file"
+  shellcheck "$file" || exit 1
+done
+
+greet() {
+  local who="$1"
+  printf 'Hello, %s!\n' "$who"
+}
+
+greet "$name"

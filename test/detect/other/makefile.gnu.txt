@@ -1,0 +1,21 @@
+CC := gcc
+CFLAGS := -Wall -O2
+SRC := $(wildcard src/*.c)
+OBJ := $(SRC:.c=.o)
+PREFIX ?= /usr/local
+
+.PHONY: all clean install
+
+all: app
+
+app: $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+install: app
+	install -m 755 app $(PREFIX)/bin
+
+clean:
+	-rm -f $(OBJ) app

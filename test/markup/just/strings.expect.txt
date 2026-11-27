@@ -1,0 +1,33 @@
+<span class="hljs-comment"># Double-quoted strings process escapes</span>
+<span class="hljs-variable">escapes</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;tab<span class="hljs-char escape_">\t</span> newline<span class="hljs-char escape_">\n</span> cr<span class="hljs-char escape_">\r</span> quote<span class="hljs-char escape_">\&quot;</span> backslash<span class="hljs-char escape_">\\</span> codepoint<span class="hljs-char escape_">\u{1F916}</span>&quot;</span>
+<span class="hljs-variable">continued</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;one <span class="hljs-char escape_">\
+</span>two&quot;</span>
+<span class="hljs-variable">indented</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;&quot;&quot;
+  first<span class="hljs-char escape_">\t</span>line
+  second
+&quot;&quot;&quot;</span>
+
+<span class="hljs-comment"># Single-quoted strings are raw</span>
+<span class="hljs-variable">raw</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&#x27;no \t escapes {{ here }}&#x27;</span>
+<span class="hljs-variable">raw-indented</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&#x27;&#x27;&#x27;
+  C:\Users\just
+&#x27;&#x27;&#x27;</span>
+<span class="hljs-variable">contraction</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;don&#x27;t&quot;</span>
+
+<span class="hljs-comment"># Shell-expanded strings</span>
+<span class="hljs-variable">home</span> <span class="hljs-operator">:=</span> <span class="hljs-string">x&#x27;~/<span class="hljs-variable">$FOO</span>/<span class="hljs-variable">${BAR:-default}</span>&#x27;</span>
+<span class="hljs-variable">other</span> <span class="hljs-operator">:=</span> <span class="hljs-string">x&quot;<span class="hljs-variable">${HOME}</span>/bin&quot;</span>
+
+<span class="hljs-comment"># Format strings</span>
+<span class="hljs-variable">name</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;world&quot;</span>
+<span class="hljs-variable">greeting</span> <span class="hljs-operator">:=</span> <span class="hljs-string">f&#x27;Hello, <span class="hljs-subst"><span class="hljs-template-variable">{{</span> name <span class="hljs-template-variable">}}</span></span>!&#x27;</span>
+<span class="hljs-variable">braces</span> <span class="hljs-operator">:=</span> <span class="hljs-string">f&quot;I {{{{LOVE} curly braces, <span class="hljs-subst"><span class="hljs-template-variable">{{</span> <span class="hljs-built_in">uppercase</span>(name) <span class="hljs-template-variable">}}</span></span><span class="hljs-char escape_">\n</span>&quot;</span>
+
+<span class="hljs-comment"># Not prefixes</span>
+<span class="hljs-variable">max</span> <span class="hljs-operator">:=</span> box <span class="hljs-string">&quot;a&quot;</span>
+
+<span class="hljs-comment"># Backticks</span>
+<span class="hljs-variable">tmp</span> <span class="hljs-operator">:=</span> <span class="hljs-string">`mktemp -d`</span>
+<span class="hljs-variable">multi</span> <span class="hljs-operator">:=</span> <span class="hljs-string">```
+  echo {{ not interpolated }}
+```</span>

@@ -1,0 +1,44 @@
+<span class="hljs-title function_">foo</span>:
+  echo hello
+
+<span class="hljs-meta">@</span><span class="hljs-title function_">quiet-recipe</span>:
+  echo quiet
+
+<span class="hljs-title function_">abc-DEF_123</span> <span class="hljs-params">param1</span> <span class="hljs-params">param2</span>:
+  echo <span class="hljs-subst"><span class="hljs-template-variable">{{</span>param1<span class="hljs-template-variable">}}</span></span> <span class="hljs-subst"><span class="hljs-template-variable">{{</span> param2 <span class="hljs-template-variable">}}</span></span>
+
+<span class="hljs-title function_">defaults</span> <span class="hljs-params">a</span> <span class="hljs-params">b</span><span class="hljs-operator">=</span>var <span class="hljs-params">c</span><span class="hljs-operator">=</span><span class="hljs-string">&quot;str&quot;</span> <span class="hljs-params">d</span><span class="hljs-operator">=</span><span class="hljs-string">&#x27;raw&#x27;</span> <span class="hljs-params">e</span><span class="hljs-operator">=</span><span class="hljs-string">`echo x`</span>:
+  true
+
+<span class="hljs-title function_">calls</span> <span class="hljs-params">port</span><span class="hljs-operator">=</span><span class="hljs-built_in">env</span>(<span class="hljs-string">&quot;PORT&quot;</span>, <span class="hljs-string">&quot;8080&quot;</span>) <span class="hljs-params">target</span><span class="hljs-operator">=</span>(<span class="hljs-built_in">arch</span>() <span class="hljs-operator">+</span> <span class="hljs-string">&quot;-unknown&quot;</span>) <span class="hljs-params">path</span><span class="hljs-operator">=</span>(<span class="hljs-built_in">justfile_dir</span>() <span class="hljs-operator">/</span> <span class="hljs-string">&quot;x&quot;</span>):
+  true
+
+<span class="hljs-title function_">exported</span> <span class="hljs-operator">$</span><span class="hljs-params">A</span> <span class="hljs-operator">$</span><span class="hljs-params">B</span><span class="hljs-operator">=</span><span class="hljs-string">`echo $A`</span>:
+  echo $A $B
+
+<span class="hljs-title function_">variadic</span> <span class="hljs-params">first</span> <span class="hljs-operator">*</span><span class="hljs-params">rest</span>:
+  echo <span class="hljs-subst"><span class="hljs-template-variable">{{</span> first <span class="hljs-template-variable">}}</span></span> <span class="hljs-subst"><span class="hljs-template-variable">{{</span> rest <span class="hljs-template-variable">}}</span></span>
+
+<span class="hljs-title function_">plus</span> <span class="hljs-operator">+</span><span class="hljs-params">FLAGS</span><span class="hljs-operator">=</span><span class="hljs-string">&#x27;-q&#x27;</span>:
+  echo <span class="hljs-subst"><span class="hljs-template-variable">{{</span> FLAGS <span class="hljs-template-variable">}}</span></span>
+
+<span class="hljs-title function_">basic</span>: <span class="hljs-title function_ invoke__">foo</span>
+  true
+
+<span class="hljs-title function_">with-after</span>: <span class="hljs-title function_ invoke__">foo</span> <span class="hljs-operator">&amp;&amp;</span> <span class="hljs-title function_ invoke__">bar</span> <span class="hljs-title function_ invoke__">baz</span>
+  true
+
+<span class="hljs-title function_">with-args</span>: (<span class="hljs-title function_ invoke__">build</span> <span class="hljs-string">&quot;main&quot;</span>) (<span class="hljs-title function_ invoke__">deploy</span> <span class="hljs-built_in">env</span>(<span class="hljs-string">&quot;TARGET&quot;</span>) <span class="hljs-string">&quot;x&quot;</span> <span class="hljs-operator">+</span> <span class="hljs-string">&quot;y&quot;</span>) <span class="hljs-operator">&amp;&amp;</span> (<span class="hljs-title function_ invoke__">notify</span> <span class="hljs-string">&quot;done&quot;</span>)
+  true
+
+<span class="hljs-title function_">module-deps</span>: <span class="hljs-title function_ invoke__">tools::lint</span> (<span class="hljs-title function_ invoke__">tools::fmt</span> <span class="hljs-string">&quot;check&quot;</span>)
+  true
+
+<span class="hljs-title function_">each</span>: *(<span class="hljs-title function_ invoke__">build</span> <span class="hljs-operator">*</span>targets)
+  true
+
+<span class="hljs-title function_">commented</span>: <span class="hljs-title function_ invoke__">foo</span> <span class="hljs-comment"># build first</span>
+  true
+
+<span class="hljs-title function_">empty-body</span>:
+<span class="hljs-title function_">next</span>: <span class="hljs-title function_ invoke__">empty-body</span>

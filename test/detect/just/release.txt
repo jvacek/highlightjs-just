@@ -1,0 +1,23 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set dotenv-load
+
+version := `git describe --tags --abbrev=0`
+registry := env("REGISTRY", "ghcr.io/acme")
+
+alias r := release
+
+# Build the container image
+[group('docker')]
+build tag=version:
+  docker build -t {{ registry }}/app:{{ tag }} .
+
+# Tag and push a release
+[confirm("Push a release?")]
+release: test (build version) && notify
+  docker push {{ registry }}/app:{{ version }}
+
+test *args:
+  cargo test {{ args }}
+
+notify:
+  @echo "Released {{ version }}"

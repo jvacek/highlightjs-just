@@ -1,0 +1,22 @@
+<span class="hljs-meta">[<span class="hljs-keyword">private</span>]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">no-cd</span>, <span class="hljs-keyword">no-exit-message</span>]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">confirm</span>(<span class="hljs-string">&quot;Delete everything?&quot;</span>)]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">group</span>: <span class="hljs-string">&#x27;lint&#x27;</span>]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">doc</span>(<span class="hljs-string">&#x27;Run the linter&#x27;</span>)]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">script</span>(<span class="hljs-string">&#x27;python3&#x27;</span>)]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">working-directory</span>: <span class="hljs-string">&#x27;sub&#x27;</span>]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">arg</span>(<span class="hljs-string">&#x27;target&#x27;</span>, <span class="hljs-attr">long</span>=<span class="hljs-string">&#x27;target&#x27;</span>, <span class="hljs-attr">help</span>=<span class="hljs-string">&quot;Build target&quot;</span>, <span class="hljs-attr">pattern</span>=<span class="hljs-string">&#x27;\w+&#x27;</span>)]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">env</span>(<span class="hljs-string">&quot;RUST_LOG&quot;</span>, <span class="hljs-string">&quot;debug&quot;</span>)]</span>
+<span class="hljs-meta">[<span class="hljs-keyword">linux</span>, <span class="hljs-keyword">macos</span>]</span>
+<span class="hljs-title function_">lint</span> <span class="hljs-params">target</span>:
+    echo <span class="hljs-subst"><span class="hljs-template-variable">{{</span> target <span class="hljs-template-variable">}}</span></span>
+
+<span class="hljs-meta">[<span class="hljs-keyword">unix</span>]</span>
+<span class="hljs-keyword">set</span> <span class="hljs-attr">shell</span> <span class="hljs-operator">:=</span> [<span class="hljs-string">&quot;zsh&quot;</span>, <span class="hljs-string">&quot;-cu&quot;</span>]
+
+<span class="hljs-meta">[<span class="hljs-keyword">private</span>]</span>
+<span class="hljs-keyword">alias</span> <span class="hljs-title function_">l</span> <span class="hljs-operator">:=</span> <span class="hljs-title function_ invoke__">lint</span>
+
+<span class="hljs-meta">[custom-thing]</span>
+<span class="hljs-title function_">other</span>:
+    true

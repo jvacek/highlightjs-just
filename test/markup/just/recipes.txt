@@ -1,0 +1,44 @@
+foo:
+  echo hello
+
+@quiet-recipe:
+  echo quiet
+
+abc-DEF_123 param1 param2:
+  echo {{param1}} {{ param2 }}
+
+defaults a b=var c="str" d='raw' e=`echo x`:
+  true
+
+calls port=env("PORT", "8080") target=(arch() + "-unknown") path=(justfile_dir() / "x"):
+  true
+
+exported $A $B=`echo $A`:
+  echo $A $B
+
+variadic first *rest:
+  echo {{ first }} {{ rest }}
+
+plus +FLAGS='-q':
+  echo {{ FLAGS }}
+
+basic: foo
+  true
+
+with-after: foo && bar baz
+  true
+
+with-args: (build "main") (deploy env("TARGET") "x" + "y") && (notify "done")
+  true
+
+module-deps: tools::lint (tools::fmt "check")
+  true
+
+each: *(build *targets)
+  true
+
+commented: foo # build first
+  true
+
+empty-body:
+next: empty-body

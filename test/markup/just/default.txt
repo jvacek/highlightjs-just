@@ -1,0 +1,22 @@
+set shell := ["bash", "-uc"]
+set dotenv-load
+
+version := `git describe --tags`
+target := env("TARGET", arch() + "-unknown-linux-gnu")
+
+alias b := build
+
+# List the recipes
+default:
+  @just --list
+
+# Build the project
+[group('dev')]
+build profile="release": lint
+  cargo build --profile {{ profile }} --target {{ target }}
+
+[confirm]
+release: build && publish
+  #!/usr/bin/env bash
+  set -euo pipefail
+  echo "Releasing {{ version }}"

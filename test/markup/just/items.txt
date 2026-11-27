@@ -1,0 +1,25 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set windows-shell := [
+  "powershell.exe",
+  "-NoLogo",
+]
+set dotenv-load
+set dotenv-path := "C:/config/.env"
+set positional-arguments := true
+set unknown-setting := false
+
+import 'foo/bar.just'
+import? "optional.just" # comment
+mod bar
+mod? baz 'baz/mod.just'
+
+alias b := build
+alias t := tests::unit
+
+version := "0.2.7"
+tardir := tmpdir / "awesomesauce-" + version
+export RUST_BACKTRACE := "1"
+eager setup := `./setup.sh`
+unexport FOO
+
+hello(name, greeting) := f"{{ greeting }}, {{ name }}!"

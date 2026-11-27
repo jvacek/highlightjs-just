@@ -1,0 +1,22 @@
+<span class="hljs-keyword">set</span> <span class="hljs-attr">shell</span> <span class="hljs-operator">:=</span> [<span class="hljs-string">&quot;bash&quot;</span>, <span class="hljs-string">&quot;-uc&quot;</span>]
+<span class="hljs-keyword">set</span> <span class="hljs-attr">dotenv-load</span>
+
+<span class="hljs-variable">version</span> <span class="hljs-operator">:=</span> <span class="hljs-string">`git describe --tags`</span>
+<span class="hljs-variable">target</span> <span class="hljs-operator">:=</span> <span class="hljs-built_in">env</span>(<span class="hljs-string">&quot;TARGET&quot;</span>, <span class="hljs-built_in">arch</span>() <span class="hljs-operator">+</span> <span class="hljs-string">&quot;-unknown-linux-gnu&quot;</span>)
+
+<span class="hljs-keyword">alias</span> <span class="hljs-title function_">b</span> <span class="hljs-operator">:=</span> <span class="hljs-title function_ invoke__">build</span>
+
+<span class="hljs-comment"># List the recipes</span>
+<span class="hljs-title function_">default</span>:
+  <span class="hljs-meta">@</span>just --list
+
+<span class="hljs-comment"># Build the project</span>
+<span class="hljs-meta">[<span class="hljs-keyword">group</span>(<span class="hljs-string">&#x27;dev&#x27;</span>)]</span>
+<span class="hljs-title function_">build</span> <span class="hljs-params">profile</span><span class="hljs-operator">=</span><span class="hljs-string">&quot;release&quot;</span>: <span class="hljs-title function_ invoke__">lint</span>
+  cargo build --profile <span class="hljs-subst"><span class="hljs-template-variable">{{</span> profile <span class="hljs-template-variable">}}</span></span> --target <span class="hljs-subst"><span class="hljs-template-variable">{{</span> target <span class="hljs-template-variable">}}</span></span>
+
+<span class="hljs-meta">[<span class="hljs-keyword">confirm</span>]</span>
+<span class="hljs-title function_">release</span>: <span class="hljs-title function_ invoke__">build</span> <span class="hljs-operator">&amp;&amp;</span> <span class="hljs-title function_ invoke__">publish</span>
+  <span class="hljs-meta">#!/usr/bin/env bash</span>
+  set -euo pipefail
+  echo &quot;Releasing <span class="hljs-subst"><span class="hljs-template-variable">{{</span> version <span class="hljs-template-variable">}}</span></span>&quot;

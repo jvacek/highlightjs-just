@@ -1,0 +1,30 @@
+prefixes:
+  @echo "not echoed"
+  -rm -rf build
+  @-false
+  -@false
+  ?test -f marker
+  echo "plain text, 'strings' and $VARS are not highlighted"
+
+interpolation version="1.0":
+  echo {{ version }} {{ if os() == "linux" { "tux" } else { "other" } }}
+  echo {{{{ literal braces }}
+  echo {{ uppercase("a") + BOLD }}
+
+comments:
+  # shell comment with {{ recipe_name() }}
+  echo done # not a just comment
+
+script:
+  #!/usr/bin/env python3
+  # comment in the script
+  #! not a shebang
+  print("{{ justfile() }}")
+
+not-a-shebang:
+  echo first
+  #!/bin/sh
+
+# top-level comment ends the recipe
+#! top-level shebang-like comment
+after := "x"

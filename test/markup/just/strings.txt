@@ -1,0 +1,33 @@
+# Double-quoted strings process escapes
+escapes := "tab\t newline\n cr\r quote\" backslash\\ codepoint\u{1F916}"
+continued := "one \
+two"
+indented := """
+  first\tline
+  second
+"""
+
+# Single-quoted strings are raw
+raw := 'no \t escapes {{ here }}'
+raw-indented := '''
+  C:\Users\just
+'''
+contraction := "don't"
+
+# Shell-expanded strings
+home := x'~/$FOO/${BAR:-default}'
+other := x"${HOME}/bin"
+
+# Format strings
+name := "world"
+greeting := f'Hello, {{ name }}!'
+braces := f"I {{{{LOVE} curly braces, {{ uppercase(name) }}\n"
+
+# Not prefixes
+max := box "a"
+
+# Backticks
+tmp := `mktemp -d`
+multi := ```
+  echo {{ not interpolated }}
+```

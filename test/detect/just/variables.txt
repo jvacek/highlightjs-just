@@ -1,0 +1,9 @@
+export RUST_LOG := "info"
+target := if os() == "macos" { "aarch64-apple-darwin" } else { "x86_64-unknown-linux-gnu" }
+out := justfile_directory() / "dist"
+
+default:
+  @just --list
+
+dist: (build target)
+  mkdir -p {{ out }}

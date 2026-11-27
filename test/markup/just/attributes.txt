@@ -1,0 +1,22 @@
+[private]
+[no-cd, no-exit-message]
+[confirm("Delete everything?")]
+[group: 'lint']
+[doc('Run the linter')]
+[script('python3')]
+[working-directory: 'sub']
+[arg('target', long='target', help="Build target", pattern='\w+')]
+[env("RUST_LOG", "debug")]
+[linux, macos]
+lint target:
+    echo {{ target }}
+
+[unix]
+set shell := ["zsh", "-cu"]
+
+[private]
+alias l := lint
+
+[custom-thing]
+other:
+    true

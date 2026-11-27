@@ -1,0 +1,25 @@
+<span class="hljs-keyword">set</span> <span class="hljs-attr">shell</span> <span class="hljs-operator">:=</span> [<span class="hljs-string">&quot;bash&quot;</span>, <span class="hljs-string">&quot;-euo&quot;</span>, <span class="hljs-string">&quot;pipefail&quot;</span>, <span class="hljs-string">&quot;-c&quot;</span>]
+<span class="hljs-keyword">set</span> <span class="hljs-attr">windows-shell</span> <span class="hljs-operator">:=</span> [
+  <span class="hljs-string">&quot;powershell.exe&quot;</span>,
+  <span class="hljs-string">&quot;-NoLogo&quot;</span>,
+]
+<span class="hljs-keyword">set</span> <span class="hljs-attr">dotenv-load</span>
+<span class="hljs-keyword">set</span> <span class="hljs-attr">dotenv-path</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;C:/config/.env&quot;</span>
+<span class="hljs-keyword">set</span> <span class="hljs-attr">positional-arguments</span> <span class="hljs-operator">:=</span> <span class="hljs-literal">true</span>
+<span class="hljs-keyword">set</span> unknown-setting <span class="hljs-operator">:=</span> <span class="hljs-literal">false</span>
+
+<span class="hljs-keyword">import</span> <span class="hljs-string">&#x27;foo/bar.just&#x27;</span>
+<span class="hljs-keyword">import?</span> <span class="hljs-string">&quot;optional.just&quot;</span> <span class="hljs-comment"># comment</span>
+<span class="hljs-keyword">mod</span> <span class="hljs-title class_">bar</span>
+<span class="hljs-keyword">mod?</span> <span class="hljs-title class_">baz</span> <span class="hljs-string">&#x27;baz/mod.just&#x27;</span>
+
+<span class="hljs-keyword">alias</span> <span class="hljs-title function_">b</span> <span class="hljs-operator">:=</span> <span class="hljs-title function_ invoke__">build</span>
+<span class="hljs-keyword">alias</span> <span class="hljs-title function_">t</span> <span class="hljs-operator">:=</span> <span class="hljs-title function_ invoke__">tests::unit</span>
+
+<span class="hljs-variable">version</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;0.2.7&quot;</span>
+<span class="hljs-variable">tardir</span> <span class="hljs-operator">:=</span> tmpdir <span class="hljs-operator">/</span> <span class="hljs-string">&quot;awesomesauce-&quot;</span> <span class="hljs-operator">+</span> version
+<span class="hljs-keyword">export</span> <span class="hljs-variable">RUST_BACKTRACE</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;1&quot;</span>
+<span class="hljs-keyword">eager</span> <span class="hljs-variable">setup</span> <span class="hljs-operator">:=</span> <span class="hljs-string">`./setup.sh`</span>
+<span class="hljs-keyword">unexport</span> <span class="hljs-variable">FOO</span>
+
+<span class="hljs-title function_">hello</span>(<span class="hljs-params">name</span>, <span class="hljs-params">greeting</span>) <span class="hljs-operator">:=</span> <span class="hljs-string">f&quot;<span class="hljs-subst"><span class="hljs-template-variable">{{</span> greeting <span class="hljs-template-variable">}}</span></span>, <span class="hljs-subst"><span class="hljs-template-variable">{{</span> name <span class="hljs-template-variable">}}</span></span>!&quot;</span>

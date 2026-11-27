@@ -1,0 +1,30 @@
+<span class="hljs-title function_">prefixes</span>:
+  <span class="hljs-meta">@</span>echo &quot;not echoed&quot;
+  <span class="hljs-meta">-</span>rm -rf build
+  <span class="hljs-meta">@-</span>false
+  <span class="hljs-meta">-@</span>false
+  <span class="hljs-meta">?</span>test -f marker
+  echo &quot;plain text, &#x27;strings&#x27; and $VARS are not highlighted&quot;
+
+<span class="hljs-title function_">interpolation</span> <span class="hljs-params">version</span><span class="hljs-operator">=</span><span class="hljs-string">&quot;1.0&quot;</span>:
+  echo <span class="hljs-subst"><span class="hljs-template-variable">{{</span> version <span class="hljs-template-variable">}}</span></span> <span class="hljs-subst"><span class="hljs-template-variable">{{</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">os</span>() <span class="hljs-operator">==</span> <span class="hljs-string">&quot;linux&quot;</span> { <span class="hljs-string">&quot;tux&quot;</span> } <span class="hljs-keyword">else</span> { <span class="hljs-string">&quot;other&quot;</span> } <span class="hljs-template-variable">}}</span></span>
+  echo {{{{ literal braces }}
+  echo <span class="hljs-subst"><span class="hljs-template-variable">{{</span> <span class="hljs-built_in">uppercase</span>(<span class="hljs-string">&quot;a&quot;</span>) <span class="hljs-operator">+</span> <span class="hljs-built_in">BOLD</span> <span class="hljs-template-variable">}}</span></span>
+
+<span class="hljs-title function_">comments</span>:
+  <span class="hljs-comment"># shell comment with <span class="hljs-subst"><span class="hljs-template-variable">{{</span> <span class="hljs-built_in">recipe_name</span>() <span class="hljs-template-variable">}}</span></span></span>
+  echo done # not a just comment
+
+<span class="hljs-title function_">script</span>:
+  <span class="hljs-meta">#!/usr/bin/env python3</span>
+  <span class="hljs-comment"># comment in the script</span>
+  <span class="hljs-comment">#! not a shebang</span>
+  print(&quot;<span class="hljs-subst"><span class="hljs-template-variable">{{</span> <span class="hljs-built_in">justfile</span>() <span class="hljs-template-variable">}}</span></span>&quot;)
+
+<span class="hljs-title function_">not-a-shebang</span>:
+  echo first
+  <span class="hljs-comment">#!/bin/sh</span>
+
+<span class="hljs-comment"># top-level comment ends the recipe</span>
+<span class="hljs-comment">#! top-level shebang-like comment</span>
+<span class="hljs-variable">after</span> <span class="hljs-operator">:=</span> <span class="hljs-string">&quot;x&quot;</span>
