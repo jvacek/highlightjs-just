@@ -10,6 +10,16 @@ hljs.registerLanguage('just', just);
 
 const highlight = (source) => hljs.highlight(source, { language: 'just' });
 
+describe('relevance', () => {
+  // Words like RED or HEX are common in other code and prose, so they must
+  // not count as evidence for Just during auto-detection.
+  it('gives built-in constants no relevance', () => {
+    const result = highlight('RED BLUE GREEN BOLD HEX CLEAR\n');
+    assert.match(result.value, /<span class="hljs-built_in">RED<\/span>/);
+    assert.equal(result.relevance, 0);
+  });
+});
+
 describe('recipe header lookahead', () => {
   // Parenthesised parameter defaults used to backtrack exponentially on lines
   // that look like a recipe header but have no `:`, which froze auto-detection.

@@ -247,7 +247,8 @@ function just(hljs) {
   const KEYWORDS = {
     $pattern: NAME,
     keyword: ['if|0', 'else|0', 'assert|0'],
-    built_in: CONSTANTS,
+    // Words like RED or HEX are common elsewhere, so they don't help detection.
+    built_in: CONSTANTS.map((name) => `${name}|0`),
   };
 
   const COMMENT = hljs.COMMENT(/#/, /$/, { relevance: 0 });
