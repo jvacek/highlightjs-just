@@ -1,6 +1,6 @@
 {
   "name": "highlightjs-just",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Syntax highlighting for just and justfiles in highlight.js: recipes, {{ }} interpolation, settings, attributes and built-ins",
   "type": "module",
   "main": "dist/just.cjs",
