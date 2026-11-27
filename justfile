@@ -56,6 +56,12 @@ build-cdn: hljs
     cd "{{ hljs_dir }}" && node tools/build.js -t cdn just
     cp "{{ hljs_dir }}"/extra/highlightjs-just/dist/just*.min.js dist/
 
+# Bump the version (patch, minor or major), commit, tag and push. CI publishes to npm.
+release bump:
+    git diff --quiet && git diff --cached --quiet || { echo "working tree not clean" >&2; exit 1; }
+    npm version {{ bump }} -m "Release %s"
+    git push --follow-tags
+
 # Check that Just does not change detection of highlight.js's own samples
 detect-corpus: build hljs
     node scripts/check-detect-corpus.js "{{ hljs_dir }}/test/detect"

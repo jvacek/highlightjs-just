@@ -30,6 +30,16 @@ detected language of any of highlight.js's own samples.
   highlight.js (BSD-3-Clause, see `HIGHLIGHTJS-LICENSE`).
 - `test/dist.test.js`: the CommonJS and CDN bundles load.
 
+## Releasing
+
+Run `just release patch` (or `minor`, `major`) on a clean `main`. It bumps the version, commits, tags and pushes. The
+tag starts `.github/workflows/release.yml`, which tests and publishes to npm with
+[trusted publishing](https://docs.npmjs.com/trusted-publishers) (no npm token, provenance included) and creates a
+GitHub release.
+
+The trusted publisher on npmjs.com is GitHub Actions, repository `jvacek/highlightjs-just`, workflow `release.yml`,
+environment `npm`. If any of those change, update it there too.
+
 ## Build output
 
 `dist/` is committed, because CDN users and highlight.js's build read it. The pre-commit hook rebuilds the unminified
