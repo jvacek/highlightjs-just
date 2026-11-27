@@ -450,12 +450,23 @@ function just(hljs) {
   // What may follow a recipe name in its header, up to the `:`. Checking
   // this keeps assignments, function definitions and look-alikes from other
   // languages (`key: value`, `call(arg: x)`) out.
-  const STRING_RE = /"(?:[^"\\\n]|\\.)*"|'[^'\n]*'|`[^`\n]*`/;
+  const STRING_RE = regex.either(
+    /"""(?:[^"\n]|"(?!""))*"""/,
+    /'''(?:[^'\n]|'(?!''))*'''/,
+    // Never the start of a triple-quoted string, so `"""` has one reading.
+    /"(?!"")(?:[^"\\\n]|\\.)*"/,
+    /'(?!'')[^'\n]*'/,
+    /`[^`\n]*`/,
+  );
   // Parentheses nest one level deep. Each alternative starts with a different
   // character, so the match can't backtrack exponentially.
   const PAREN_TEXT = regex.either(STRING_RE, /[^()"'`\n]/);
   const PARENS_RE = regex.concat('\\((?:', PAREN_TEXT, '|\\((?:', PAREN_TEXT, ')*\\))*\\)');
-  const VALUE_RE = regex.either(STRING_RE, PARENS_RE, regex.concat(NAME, '(?:', PARENS_RE, ')?'));
+  const VALUE_RE = regex.either(
+    regex.concat(/[xf]?/, STRING_RE),
+    PARENS_RE,
+    regex.concat(NAME, '(?:', PARENS_RE, ')?'),
+  );
   const PARAM_RE = regex.concat(/[ \t]+[*+]?\$?/, NAME, '(?:[ \\t]*=[ \\t]*', VALUE_RE, ')?');
   const HEADER_REST = regex.concat('(?:', PARAM_RE, ')*', /[ \t]*:(?![=:])/);
   // A line that reads like a command rather than YAML-style `key: value`,
@@ -525,7 +536,8 @@ function just(hljs) {
   };
 
   const PARAMETER_DEFAULT = {
-    match: [/=/, /\s*/, regex.concat(NAME, /(?![\w-])(?!\s*\()/)],
+    // Not a call, and not the `x`/`f` prefix of a string.
+    match: [/=/, /\s*/, regex.concat(NAME, /(?![\w'"-])(?!\s*\()/)],
     scope: { 1: 'operator' },
     relevance: 0,
   };

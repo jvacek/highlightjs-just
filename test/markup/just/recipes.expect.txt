@@ -42,3 +42,9 @@
 
 <span class="hljs-title function_">empty-body</span>:
 <span class="hljs-title function_">next</span>: <span class="hljs-title function_ invoke__">empty-body</span>
+
+<span class="hljs-title function_">indented</span> <span class="hljs-params">a</span><span class="hljs-operator">=</span><span class="hljs-string">&quot;&quot;&quot;x&quot;&quot;&quot;</span> <span class="hljs-params">b</span><span class="hljs-operator">=</span><span class="hljs-string">&#x27;&#x27;&#x27;y&#x27;&#x27;&#x27;</span>:
+  true
+
+<span class="hljs-title function_">prefixed</span> <span class="hljs-params">a</span><span class="hljs-operator">=</span><span class="hljs-string">x&#x27;~/z&#x27;</span> <span class="hljs-params">b</span><span class="hljs-operator">=</span><span class="hljs-string">f&#x27;<span class="hljs-subst"><span class="hljs-template-variable">{{</span> a <span class="hljs-template-variable">}}</span></span>&#x27;</span>:
+  true

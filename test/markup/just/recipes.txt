@@ -42,3 +42,9 @@ commented: foo # build first
 
 empty-body:
 next: empty-body
+
+indented a="""x""" b='''y''':
+  true
+
+prefixed a=x'~/z' b=f'{{ a }}':
+  true

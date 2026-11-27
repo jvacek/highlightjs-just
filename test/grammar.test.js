@@ -16,6 +16,9 @@ describe('recipe header lookahead', () => {
   for (const [name, line] of [
     ['calls', `a ${'b=c(d) '.repeat(25)}?\n`],
     ['parens', `a ${'b=(x) '.repeat(25)}c=(\n`],
+    ['triple quotes', `a ${'b="""x"" '.repeat(25)}?\n`],
+    ['triple quotes in parens', `a ${'b=x("""y""") '.repeat(25)}?\n`],
+    ['triple single quotes in parens', `a ${"b=x('''y''') ".repeat(25)}?\n`],
   ]) {
     it(`runs in linear time on ${name}`, () => {
       const start = performance.now();
