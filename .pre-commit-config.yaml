@@ -1,0 +1,32 @@
+# Install with `just setup` (runs `prek install`). Works with pre-commit too.
+default_install_hook_types: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Fixtures are byte-for-byte test data, and dist/ is generated.
+      - id: trailing-whitespace
+        exclude: "^(test/markup/|test/detect/|dist/)"
+      - id: end-of-file-fixer
+        exclude: "^(test/markup/|test/detect/|dist/)"
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: biome
+        name: biome (lint + format)
+        language: system
+        entry: npx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true
+        types_or: [javascript, json]
+        exclude: "^dist/"
+      # Rebuilds dist/ and runs the tests. Fails when dist/ was stale, so the
+      # rebuilt files get staged together with the source change.
+      - id: test
+        name: build and test
+        language: system
+        entry: npm test
+        pass_filenames: false
+        files: '^(src/|test/|rollup\.config\.mjs$|package(-lock)?\.json$)'

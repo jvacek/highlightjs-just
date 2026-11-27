@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: dist/ is up to date
+        run: git diff --exit-code dist/just.es.js dist/just.cjs dist/just.js
+
+  # Builds the CDN files with highlight.js's own tooling, the way highlight.js
+  # builds third-party grammars, and checks the committed ones match.
+  extra-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: highlightjs/highlight.js
+      - uses: actions/checkout@v7
+        with:
+          path: extra/highlightjs-just
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node tools/build.js -t cdn just
+      - name: dist/*.min.js are up to date
+        run: git -C extra/highlightjs-just diff --exit-code dist/just.min.js dist/just.es.min.js
+      - name: highlight.js markup tests
+        run: node tools/build.js -t node && ONLY_EXTRA=true npx mocha test/markup/index.js
+      - name: Just does not change detection of highlight.js's samples
+        run: |
+          cd extra/highlightjs-just
+          npm ci
+          npm run build
+          node scripts/check-detect-corpus.js ../../test/detect
