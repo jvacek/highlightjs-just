@@ -1,0 +1,56 @@
+{
+  "name": "highlightjs-just",
+  "version": "0.1.0",
+  "description": "Just (justfile) language grammar for highlight.js",
+  "type": "module",
+  "main": "dist/just.cjs",
+  "module": "dist/just.es.js",
+  "exports": {
+    ".": {
+      "import": "./dist/just.es.js",
+      "require": "./dist/just.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "test:update": "npm run build && UPDATE_EXPECT=1 node --test test/markup.test.js",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "preview": "npm run build && node scripts/preview.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jvacek/highlightjs-just.git"
+  },
+  "keywords": [
+    "highlight.js",
+    "highlightjs",
+    "syntax",
+    "just",
+    "justfile"
+  ],
+  "author": "Jonas Vacek",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/jvacek/highlightjs-just/issues"
+  },
+  "homepage": "https://github.com/jvacek/highlightjs-just#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "highlight.js": "^11.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "highlight.js": "^11.12.0",
+    "rollup": "^4.68.9"
+  }
+}
